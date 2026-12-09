@@ -154,6 +154,8 @@ Answers stay short and to the point.
   architecture, data contract (minimal DTO fields), error codes, API version folder.
 - Always-on principles (SOLID, OOP, REST, DDD, DTO + interface, error catalog, Swagger,
   folder versioning): `~/.claude/skills/entrevista-arranque/references/principios.md`.
+- API versioning (DEC-011): folders `api/v1/` + public route `/api/v1/...`, prefix declared once per
+  version; the mechanism is looked up in the framework's current docs and recorded per project.
 
 ### R11 — Branch strategy (DEC-007)
 - Permanent branches: `main` (only correct, approved code), `develop` (development), `release/X.Y.Z` (approved versions).

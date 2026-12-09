@@ -215,7 +215,7 @@ internal/
 
 | Phase | Deliverable | Done when |
 |-------|-------------|-----------|
-| 0 | Rules written (section 4) as `rules/*.md` | Used by hand in one real project for a week |
+| 0 | Rules written (section 4) as `rules/*.md` — **in progress**: `rules/nucleo.md`, `AGENTS.md` assembled by hand, log in `docs/fase-0/bitacora.md` | Used by hand in one real project for a week |
 | 1 | `init`, `sync`, `decision new/supersede` | Decisions flow works in 1 repo |
 | 2 | `check`: churn + scope gates, pre-commit hook | Blocks a real churn diff |
 | 3 | R7 pattern gates + `lesson add` | Catches test weakening and empty catch |

@@ -1,0 +1,3 @@
+#!/bin/sh
+. "$(dirname "$0")/_reenviar.sh"
+reenviar "$(basename "$0")" "$@"

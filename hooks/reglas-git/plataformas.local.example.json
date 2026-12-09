@@ -1,0 +1,5 @@
+{
+  "gitlab": [
+    { "host": "git.institucion.example", "institucion": "Nombre de la institucion", "registrado": "2026-01-01" }
+  ]
+}

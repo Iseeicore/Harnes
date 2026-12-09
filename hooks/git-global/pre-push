@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/_reenviar.sh"
+entrada=$(cat)
+printf '%s\n' "$entrada" | node "$(dirname "$0")/../reglas-git/pre-push.mjs" "$@" || exit 1
+printf '%s\n' "$entrada" | reenviar pre-push "$@"

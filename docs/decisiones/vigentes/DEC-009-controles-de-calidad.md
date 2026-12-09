@@ -1,10 +1,10 @@
 ---
 id: DEC-009
-version: 1
+version: 2
 status: vigente
 date: 2026-12-09
 validated_by: Cesar Antonio
-previous: none
+previous: ../historico/DEC-009-controles-de-calidad_v1.md
 replaced_by: none
 ---
 
@@ -33,4 +33,7 @@ Todos los repositorios del usuario.
 - Skill: `entrega-por-plataforma`.
 
 ## Preguntas pendientes
-- `guardia-push.mjs` en GitHub protege solo `main` y toma `main` como base; según DEC-007 también debería proteger `develop` y `release/*` con base `develop`.
+Ninguna.
+
+## Cambios respecto de v1
+Resuelta la pendiente: `guardia-push.mjs` en GitHub ahora protege `develop`, `main` y `release/*` y usa `develop` como base (51 pruebas en verde).

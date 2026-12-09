@@ -30,6 +30,7 @@ La guardia de push del agente (`guardia-bash.mjs`), el hook real `pre-push`, la 
 - Si el registro falta o es inválido, solo se reconoce `gitlab` en la URL; la guardia nunca falla por eso.
 - Remoto desconocido: la guardia del agente pregunta; el hook real `pre-push` solo avisa y no bloquea.
 - En una máquina nueva hay que crear `plataformas.local.json` a partir de `plataformas.local.example.json`.
+- El historial de git conserva el host en commits anteriores a este cambio (DEC-008 v1 y la skill 1.0). Se decidió no reescribirlo: es un dominio público, no un secreto, y reescribir `develop` exigiría un force push sobre una rama protegida.
 
 ## Preguntas pendientes
 Ninguna.

@@ -161,6 +161,12 @@ Answers stay short and to the point.
   (`chore/` for initial loads and point changes without new behavior).
 - Never commit directly to `main` or `develop`. Gate: `harness check` blocks commits on those branches.
 
+### R12 — Delivery per platform (DEC-008, DEC-009)
+- Both platforms: pre-commit (format, lint, typecheck, unit tests), pre-push (full suite + coverage),
+  coverage never below baseline, CI test pipeline mandatory.
+- GitLab only: one commit from tip of `develop`, no AI tool files, no `.md` (skill `gitlab-rebase-push`).
+- Skill source: `skills/entrega-por-plataforma/` in this repo, installed to `~/.claude/skills/`.
+
 ### R10 — Skill triggers before writing code
 - Before the first edit, the agent matches the request (task + file paths) against the trigger table
   and loads every skill that applies. Several skills can apply at once.

@@ -160,6 +160,13 @@ Answers stay short and to the point.
 - Work branches come from `develop` and return to it: `fix/<slug>`, `feat/<slug>`, `chore/<slug>`
   (`chore/` for initial loads and point changes without new behavior).
 - Never commit directly to `main` or `develop`. Gate: `harness check` blocks commits on those branches.
+- Every change enters `develop` through a PR/MR. `develop` → `main` through a PR only when the user says so.
+
+### R12 — Delivery per platform (DEC-008, DEC-009)
+- Both platforms: pre-commit (format, lint, typecheck, unit tests), pre-push (full suite + coverage),
+  coverage never below baseline, CI test pipeline mandatory.
+- GitLab only: one commit from tip of `develop`, no AI tool files, no `.md` (skill `gitlab-rebase-push`).
+- Skill source: `skills/entrega-por-plataforma/` in this repo, installed to `~/.claude/skills/`.
 
 ### R10 — Skill triggers before writing code
 - Before the first edit, the agent matches the request (task + file paths) against the trigger table

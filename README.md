@@ -138,6 +138,28 @@ Si haces push a un remoto que no es GitHub ni un GitLab reconocido:
 - El agente te pregunta si ese host es la plataforma institucional. Si respondes que sí, lo agrega a `plataformas.local.json` y lo guarda en su memoria.
 - El hook real `pre-push` solo muestra un aviso y no bloquea.
 
+## Reglas para los agentes (Fase 0)
+
+`AGENTS.md` es la única fuente de instrucciones. Se arma concatenando las reglas según el tipo de proyecto:
+
+| Proyecto | Archivos |
+|----------|----------|
+| Backend | `rules/nucleo.md` + `rules/ambos.md` + `rules/backend.md` |
+| Frontend | `rules/nucleo.md` + `rules/ambos.md` + `rules/frontend.md` |
+| Herramienta sin API ni UI (como este repo) | `rules/nucleo.md` + `rules/ambos.md` |
+
+En la raíz del proyecto (ejemplo para backend, con el repo clonado en `~/proyectos/harness`):
+
+```bash
+H=~/proyectos/harness
+{ printf '<!-- Generated from harness rules. Edit the rules, then regenerate. -->\n\n'
+  cat "$H/rules/nucleo.md"; echo; cat "$H/rules/ambos.md"; echo; cat "$H/rules/backend.md"; } > AGENTS.md
+printf '@AGENTS.md\n' > CLAUDE.md      # Claude Code
+printf '@./AGENTS.md\n' > GEMINI.md    # Gemini CLI
+```
+
+Si el proyecto ya tiene un `CLAUDE.md` propio, se agrega `@AGENTS.md` en la primera línea en lugar de reemplazarlo. Durante la semana de prueba, cada evento se anota en [docs/fase-0/bitacora.md](docs/fase-0/bitacora.md). La CLI (`harness sync`) automatizará este paso en la Fase 1.
+
 ## Más información
 
 - [Plan del arnés](docs/PLAN.md)
